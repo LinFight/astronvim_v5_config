@@ -12,15 +12,13 @@ return {
           -- this is useful for naming menus
           [";"] = { ":" },
           ["<leader><leader>"] = {
-
             function()
               require("snacks").picker.files {
                 hidden = vim.tbl_get((vim.uv or vim.loop).fs_stat ".git" or {}, "type") == "directory",
               }
             end,
             desc = "Find files",
-
-             },
+          },
           -- quick save
           -- ["<C-s>"] = { ":w!<cr>", desc = "Save File" },  -- change description but the same command
         },
